@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: bridge-core
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  kafka:
+    bootstrap-servers: localhost:9092
+
+bridge:
+  kafka:
+    downlink-topic: iot.downlink
+  mqtt:
+    broker: tcp://localhost:1883
+    client-id: bridge-core
+    username: bridge
+    password: bridge
+
+server:
+  port: 8093
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.mqtt</groupId>
+  <artifactId>iot-platform</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>iot-platform</name>
+
+  <modules>
+    <module>common</module>
+    <module>api-gateway</module>
+    <module>auth/auth-api</module>
+    <module>auth/auth-core</module>
+    <module>acl/acl-api</module>
+    <module>acl/acl-core</module>
+    <module>bridge/bridge-api</module>
+    <module>bridge/bridge-core</module>
+    <module>device-access/device-access-api</module>
+    <module>device-access/device-access-core</module>
+    <module>device-core/device-core-api</module>
+    <module>device-core/device-core-core</module>
+    <module>telemetry/telemetry-api</module>
+    <module>telemetry/telemetry-core</module>
+    <module>alarm/alarm-api</module>
+    <module>alarm/alarm-core</module>
+    <module>command/command-api</module>
+    <module>command/command-core</module>
+    <module>open-api/open-api-api</module>
+    <module>open-api/open-api-core</module>
+    <module>app-api/app-api-api</module>
+    <module>app-api/app-api-core</module>
+  </modules>
+
+  <properties>
+    <java.version>17</java.version>
+    <spring.boot.version>3.2.5</spring.boot.version>
+    <spring.cloud.version>2023.0.2</spring.cloud.version>
+    <spring.cloud.alibaba.version>2023.0.1.0</spring.cloud.alibaba.version>
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring.boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring.cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+        <version>${spring.cloud.alibaba.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

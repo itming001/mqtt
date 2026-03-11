@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      routes:
+        - id: open-api
+          uri: lb://open-api
+          predicates:
+            - Path=/open-api/**
+        - id: app-api
+          uri: lb://app-api
+          predicates:
+            - Path=/app/**
+        - id: device-access
+          uri: lb://device-access-service
+          predicates:
+            - Path=/webhook/**
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

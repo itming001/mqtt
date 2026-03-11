@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: app-api
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+server:
+  port: 8087
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

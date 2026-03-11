@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="acl-api" />
+        <module name="open-api-api" />
+        <module name="telemetry-core" />
+        <module name="bridge-core" />
+        <module name="device-access-core" />
+        <module name="device-core-core" />
+        <module name="command-api" />
+        <module name="acl-core" />
+        <module name="alarm-core" />
+        <module name="open-api-core" />
+        <module name="auth-core" />
+        <module name="command-core" />
+        <module name="common" />
+        <module name="app-api-core" />
+        <module name="api-gateway" />
+        <module name="telemetry-api" />
+        <module name="alarm-api" />
+        <module name="auth-api" />
+        <module name="device-access-api" />
+        <module name="app-api-api" />
+        <module name="device-core-api" />
+        <module name="bridge-api" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="alarm-service" target="17" />
+      <module name="app-api" target="17" />
+      <module name="command-service" target="17" />
+      <module name="device-access-service" target="17" />
+      <module name="device-core-service" target="17" />
+      <module name="open-api" target="17" />
+      <module name="telemetry-service" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+</project>
