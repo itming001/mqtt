@@ -8,15 +8,15 @@ spring:
     gateway:
       routes:
         - id: open-api
-          uri: lb://open-api
+          uri: lb://open-api-core
           predicates:
             - Path=/open-api/**
         - id: app-api
-          uri: lb://app-api
+          uri: lb://app-api-core
           predicates:
             - Path=/app/**
         - id: device-access
-          uri: lb://device-access-service
+          uri: lb://device-access-core
           predicates:
             - Path=/webhook/**
 

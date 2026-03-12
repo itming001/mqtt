@@ -1,6 +1,6 @@
 spring:
   application:
-    name: open-api
+    name: open-api-core
   cloud:
     nacos:
       discovery:
@@ -12,3 +12,14 @@ management:
     web:
       exposure:
         include: health,info
+asr:
+  aliyun:
+    enabled: false
+    access-key-id: "LTAI4FmZoXVrrcu8ttp6qT3d"
+    access-key-secret: ""
+    app-key: "Jf8HdBNQfz0yXQJO"
+    endpoint: "wss://nls-gateway.cn-shanghai.aliyuncs.com/ws/v1"
+llm:
+  enabled: false
+  endpoint: ""
+  api-key: ""

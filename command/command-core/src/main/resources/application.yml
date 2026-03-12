@@ -1,6 +1,6 @@
 spring:
   application:
-    name: command-service
+    name: command-core
   cloud:
     nacos:
       discovery:

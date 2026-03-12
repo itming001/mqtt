@@ -1,6 +1,6 @@
 spring:
   application:
-    name: device-core-service
+    name: device-core-core
   cloud:
     nacos:
       discovery:

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: open-api-core
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+server:
+  port: 8086
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+asr:
+  aliyun:
+    enabled: false
+llm:
+  enabled: false
+  endpoint: ""
+  api-key: ""

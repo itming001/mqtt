@@ -65,24 +65,39 @@ mvn -pl device-access/device-access-core -am spring-boot:run
 ```
 
 端口：
-- device-access-service: 8081
-- device-core-service: 8082
-- telemetry-service: 8083
-- alarm-service: 8084
-- command-service: 8085
-- open-api: 8086
-- app-api: 8087
+- device-access-core: 8081
+- device-core-core: 8082
+- telemetry-core: 8083
+- alarm-core: 8084
+- command-core: 8085
+- open-api-core: 8086
+- app-api-core: 8087
 - api-gateway: 8080
 - auth-core: 8091
 - acl-core: 8092
 - bridge-core: 8093
 
+## 语音指令（open-api-core）
+接口：`POST /open-api/voice/command`
+请求体：
+```
+{
+  "deviceId": "dev001",
+  "text": "打开车灯",
+  "timeoutMs": 10000
+}
+```
+说明：
+- 若提供 `audioBase64`，会走 ASR
+- NLU 默认规则识别；启用大模型需配置 `llm.enabled=true` 与 `llm.endpoint`
+- 阿里云 ASR 需配置 `asr.aliyun.access-key-id` / `asr.aliyun.access-key-secret` / `asr.aliyun.app-key`
+
 ## 注册中心与网关
 - Nacos: `localhost:8848`
 - Gateway 路由：
-  - `/open-api/**` -> `open-api`
-  - `/app/**` -> `app-api`
-  - `/webhook/**` -> `device-access-service`
+  - `/open-api/**` -> `open-api-core`
+  - `/app/**` -> `app-api-core`
+  - `/webhook/**` -> `device-access-core`
 
 ## EMQX 接入说明（方案 A）
 ### EMQX 配置示例

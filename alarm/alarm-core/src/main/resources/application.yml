@@ -1,6 +1,6 @@
 spring:
   application:
-    name: alarm-service
+    name: alarm-core
   cloud:
     nacos:
       discovery:
